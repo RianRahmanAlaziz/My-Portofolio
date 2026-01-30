@@ -1,9 +1,11 @@
 "use client"
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ChevronLeft, Github, GithubIcon, SquareArrowOutUpRight } from "lucide-react";
+import { Github, SquareArrowOutUpRight } from "lucide-react";
 import axiosInstance from "@/lib/axiosInstance";
 import FixedButton from "@/components/ui/FixedButton";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 
 export default function ArchivePage() {
     const [projects, setProjects] = useState([]);
@@ -18,7 +20,10 @@ export default function ArchivePage() {
         <>
             <main className="overflow-hidden">
                 <FixedButton href="/projects">
-                    <ChevronLeft className="text-black pr-10" />
+                    <FontAwesomeIcon
+                        icon={faChevronLeft}
+                        className="text-[#101400] pr-10"
+                    />
                 </FixedButton>
                 <div className="min-h-screen w-screen mt-10 md:mt-10  p-10 flex justify-center items-center flex-col mb-10">
                     <div className="flex justify-center items-center flex-col my-5 self-start ">

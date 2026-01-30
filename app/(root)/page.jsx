@@ -1,11 +1,7 @@
+import { HomeLoader } from "@/lib/loaders/homeLoader";
+import FullpageClient from "@/components/pages/FullpageClient";
 
-import HomePage from "@/components/pages/Home";
-import Image from "next/image";
-
-export default function MyPage() {
-    return (
-        <>
-            <HomePage />
-        </>
-    );
+export default async function MyPage() {
+    const data = await HomeLoader();
+    return <FullpageClient data={data} />;
 }
