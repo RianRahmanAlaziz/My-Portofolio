@@ -10,24 +10,6 @@ import Hr from "@/components/ui/Hr";
 import axiosInstance from "@/lib/axiosInstance";
 import Link from "next/link";
 
-function SkeletonCard() {
-    return (
-        <motion.div
-            className="absolute inset-0"
-            initial={{ opacity: 0.4 }}
-            animate={{ opacity: [0.4, 0.7, 0.4] }}
-            transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
-        >
-            <div className="h-full w-full rounded-3xl bg-[#1c1f17] p-6">
-                <div className="h-6 w-1/3 bg-[#2a2a31] rounded mb-4" />
-                <div className="h-4 w-2/3 bg-[#2a2a31] rounded mb-3" />
-                <div className="h-4 w-1/2 bg-[#2a2a31] rounded mb-6" />
-                <div className="h-full w-full bg-[#2a2a31] rounded-xl" />
-            </div>
-        </motion.div>
-    );
-}
-
 
 function useFixedPinY(ref, topOffset = 80, heightVh = 75) {
     const [y, setY] = useState(0);

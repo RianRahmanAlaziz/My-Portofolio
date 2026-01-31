@@ -44,7 +44,7 @@ html {
 
 body {
   font-family: 'Aldrich', sans-serif !important;
-  color: #101400;
+  color: #2a2a31;
   background-color: #fcfdfe;
 }
 
@@ -76,14 +76,6 @@ h6 {
   display: none !important;
 }
 
-
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply text-gray-600;
-}
 
 span {
   font-family: "Aldrich", sans-serif;
@@ -119,7 +111,7 @@ a[title]:hover:after {
   padding: 0.5rem;
   white-space: nowrap;
   z-index: 1;
-  background-color: #101400;
+  background-color: #2a2a31;
   color: #fdfcfb;
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -128,6 +120,6 @@ a[title]:hover:after {
 }
 
 ::selection {
-  background: #101400;
+  background: #2a2a31;
   color: #fdfcfb;
 }
