@@ -11,7 +11,6 @@ export default function FullpageClient({ data }) {
     const fullpageOptions = {
         anchors: ["home", "about", "projects", "contact"],
         scrollingSpeed: 1000,
-        licenseKey: "gplv3-license",
         menu: "#sidebar",
         lockAnchors: false,
 

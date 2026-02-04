@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from 'next/image';
 import Hr from "@/components/ui/Hr";
 
+
 export default function AboutPage({ aboutme }) {
     const description = aboutme?.description || "A brief introduction about me and my interest.";
     const gambarUrl = aboutme?.gambar_url || "/images/me.png";
@@ -35,6 +36,7 @@ export default function AboutPage({ aboutme }) {
                             stiffness: 100,
                             damping: 20,
                         }}>
+
                         <Image
                             loading="lazy"
                             alt="Descriptive image text"

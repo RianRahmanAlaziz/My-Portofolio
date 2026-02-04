@@ -1,14 +1,37 @@
 'use client'
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from 'next/image';
-
+import Lanyard from "../ui/Lanyard";
 
 export default function HomePage({ home }) {
     const title = home?.title || "Web Developer";
     const description = home?.description || "";
     const gambarUrl = home?.gambar_url || "/images/me.png";
     const cvUrl = home?.cv_url || "";
+
+    const [isHomeActive, setIsHomeActive] = useState(false);
+    const [lanyardKey, setLanyardKey] = useState(0);
+
+    useEffect(() => {
+        const sync = () => {
+            const hash = window.location.hash;
+
+            // fullpage: home biasanya "#home", tapi saat pertama load bisa kosong
+            const home = hash === "#home" || hash === "" || hash === "#";
+
+            setIsHomeActive(home);
+
+            // kalau masuk home -> remount lanyard (reset)
+            if (home) setLanyardKey(k => k + 1);
+        };
+
+        sync(); // saat load pertama
+        window.addEventListener("hashchange", sync);
+        return () => window.removeEventListener("hashchange", sync);
+    }, []);
+
     return (
         <div className="section">
             <div className="mx-auto container grid grid-cols-1 md:grid-cols-3 gap-4 p-10 overflow-hidden md:px-20">
@@ -104,31 +127,20 @@ export default function HomePage({ home }) {
                 </motion.div>
 
                 {/* Right Column Image */}
-                <motion.div
-                    initial={{ x: 100, opacity: 0 }}
-                    whileInView={{ x: 0, opacity: 1 }}
-                    whileHover={{
-                        scale: 1.05,
-                        y: -10,
-                    }}
-                    transition={{
-                        scale: { duration: 0.2, ease: "easeOut" },
-                        y: { duration: 0.2, ease: "easeOut" },
-                        delay: 0.7,
-                        type: "spring",
-                    }}
-                    className="hidden md:flex col-span-1 mx-auto my-10 justify-center items-center" >
-                    <div className="rounded-full h-80 w-80 transition-all ease duration-300">
-                        <img
-                            loading="lazy"
-                            alt="Portrait of Rian Rahman Al-Aziz"
-                            className="rounded-full w-full h-full object-cover "
-                            width={500}
-                            height={500}
-                            src={gambarUrl}
-                        />
+                <div className="hidden md:flex col-span-1 mx-auto my-10 justify-center items-center">
+                    {/* ukuran fix / responsif */}
+                    <div className="relative w-[320px] h-[420px] lg:w-[360px] lg:h-[480px] 2xl:w-[420px] 2xl:h-[520px]">
+                        <div className="absolute inset-0 -translate-y-12">
+                            {isHomeActive && (
+                                <Lanyard
+                                    key={lanyardKey}          // ✅ reset tiap masuk home
+                                    position={[0, 0, 10]}
+                                    gravity={[0, -40, 0]}
+                                />
+                            )}
+                        </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </div >
     )

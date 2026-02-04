@@ -3,6 +3,7 @@ import React from 'react'
 import { motion } from "framer-motion";
 import Image from 'next/image';
 import Hr from "@/components/ui/Hr";
+import ProfileCard from '../ui/ProfileCard';
 
 
 export default function ProjectPage({ myproject }) {
@@ -36,6 +37,7 @@ export default function ProjectPage({ myproject }) {
                             stiffness: 100,
                             damping: 20,
                         }}>
+
                         <Image
                             loading="lazy"
                             alt="Descriptive image text"

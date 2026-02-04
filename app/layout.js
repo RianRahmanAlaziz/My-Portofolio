@@ -16,7 +16,7 @@ export const metadata = {
     "My name is Rian, I'm a web developer and I'm passionate about it.",
   author: "Rian Rahman Al -Aziz",
   siteUrl: "https://rianrahmanalaziz.vercel.app/",
-  applicationName: "Alvalens",
+  applicationName: "Rahman",
   keywords: [
     "rian",
     "Rian Rahman Al -Aziz",
@@ -31,7 +31,6 @@ export const metadata = {
     height: 630,
     images: [
       {
-        url: "/og-image-rev.png",
         alt: "Rian Rahman Al -Aziz Portofolio",
       },
     ],
