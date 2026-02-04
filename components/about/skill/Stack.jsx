@@ -13,7 +13,7 @@ export default function Stack({ about }) {
                 x: 0,
             }}
             transition={{
-                delay: 0.5,
+                delay: 0.6,
 
                 type: "spring",
             }}>

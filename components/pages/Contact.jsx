@@ -12,8 +12,31 @@ export default function ContactPage({ contact }) {
     const github = contact?.github || "https://github.com/RianRahmanAlaziz";
     const instagram = contact?.instagram || "https://www.instagram.com/rianrahmanalaziz.zip/";
     const linkedin = contact?.linkedin || "https://www.linkedin.com/in/rian-rahman-al-aziz-5186a8302/";
+
+    // 🔥 Spotlight state (JSX)
+    const cardRef = React.useRef(null);
+    const [pos, setPos] = React.useState({ x: 0, y: 0 });
+    const [inside, setInside] = React.useState(false);
+
+    const onPointerMove = (e) => {
+        const el = cardRef.current;
+        if (!el) return;
+
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        setPos({ x, y });
+    };
     return (
-        <div className="section">
+        <div className="section"
+            style={{
+                backgroundImage: "url('/images/bg-papper.jpg')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+            }}
+        >
             <div className="relative md:h-screen w-screen gap-4 p-10 flex justify-center items-center flex-col overflow-hidden">
                 {/* Gambar Kanan */}
                 <div className="z-0 mb-48 md:mb-0 md:absolute top-1/4 md:right-[10%] md:-translate-y-16">
@@ -27,10 +50,6 @@ export default function ContactPage({ contact }) {
                             x: 0,
                             opacity: 1,
                             z: 0,
-                        }}
-                        whileHover={{
-                            scale: 1.05,
-                            y: -10,
                         }}
                         transition={{
                             scale: { duration: 0.2, ease: "easeOut" },
@@ -60,7 +79,7 @@ export default function ContactPage({ contact }) {
                             delay: 0.1,
                             type: "spring",
                         }}
-                        className="bg-white lg:bg-transparent bg-opacity-50 px-3 md:px-0 text-[#2a2a31] text-4xl md:text-6xl font-bold mb-3 capitalize">
+                        className="bg-white/50 lg:bg-transparent  px-3 md:px-0 text-[#2a2a31] text-4xl md:text-6xl font-bold mb-3 capitalize">
                         let's work together
                     </motion.h1>
                     {/* Garis Dekoratif */}

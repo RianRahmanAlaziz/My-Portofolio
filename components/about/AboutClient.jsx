@@ -9,7 +9,14 @@ import GithubContributionUI from "@/components/about/GithubContributionUI";
 
 export default function AboutClient({ about, experience, education }) {
     return (
-        <main className="overflow-hidden">
+        <main
+            style={{
+                backgroundImage: "url('/images/bg-papper.jpg')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+            }}
+            className="overflow-hidden">
             <FixedButton href="/#about">
                 <FontAwesomeIcon icon={faChevronLeft} className="text-[#2a2a31] pr-10" />
             </FixedButton>

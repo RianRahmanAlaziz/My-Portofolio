@@ -10,11 +10,11 @@ function Wrapper({ children }) {
                 className="flex justify-center items-center flex-col mb-5 "
                 initial={{
                     opacity: 0,
-                    x: -200,
+                    y: -200,
                 }}
                 whileInView={{
                     opacity: 1,
-                    x: 0,
+                    y: 0,
                 }}
                 transition={{
                     delay: 0.5,

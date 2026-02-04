@@ -50,7 +50,7 @@ export default function ProjectPage({ myproject }) {
                 </div>
                 <div className="z-10 w-full absolute md:w-auto  md:left-[5%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
                     <motion.h1
-                        className="bg-white lg:bg-transparent bg-opacity-50 px-3 md:px-0 text-[#2a2a31] text-5xl md:text-6xl font-bold"
+                        className="bg-white/50 lg:bg-transparent px-3 md:px-0 text-[#2a2a31] text-5xl md:text-6xl font-bold"
                         initial={{ x: -100, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}
                         transition={{

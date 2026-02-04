@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Hr from "@/components/ui/Hr";
 import { createPortal } from "react-dom";
+import Select from "react-select";
 
 const EMPTY_COLOR = "#ebedf0";
 
@@ -81,9 +82,10 @@ function buildMonthLabelsFromWeeks(weeks) {
 }
 
 
+
 export default function GithubContributionUI() {
     const nowYear = new Date().getFullYear();
-
+    const [isFetching, setIsFetching] = useState(false);
     const yearOptions = useMemo(() => {
         const arr = [];
         for (let y = nowYear; y >= nowYear - 5; y--) arr.push(y);
@@ -106,9 +108,11 @@ export default function GithubContributionUI() {
 
         const run = async () => {
             try {
-                setLoading(true);
+                // ✅ loading hanya untuk first load
+                if (!calendar) setLoading(true);
+
+                setIsFetching(true);
                 setError(null);
-                setCalendar(null);
 
                 const url =
                     selectedYear === "default"
@@ -129,6 +133,7 @@ export default function GithubContributionUI() {
             } finally {
                 if (!alive) return;
                 setLoading(false);
+                setIsFetching(false);
             }
         };
 
@@ -136,7 +141,9 @@ export default function GithubContributionUI() {
         return () => {
             alive = false;
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedYear]);
+
 
     const weeks = calendar?.weeks || [];
 
@@ -167,6 +174,80 @@ export default function GithubContributionUI() {
     const cellSize = 16;
     const gap = 3;
 
+    const selectOptions = [
+        { value: "default", label: "Last 12 months" },
+        ...yearOptions.map((y) => ({
+            value: y,
+            label: String(y),
+        })),
+    ];
+
+    const glassSelectStyles = {
+        control: (base, state) => ({
+            ...base,
+            minHeight: 40,
+            borderRadius: 12,
+            backgroundColor: "rgba(255,255,255,0.04)",
+            backdropFilter: "blur(6px)",
+            border: "1px solid rgba(0,0,0,0.1)",
+            boxShadow: state.isFocused
+                ? "0 0 0 2px rgba(0,0,0,0.08)"
+                : "0 2px 6px rgba(0,0,0,0.06)",
+            cursor: "pointer",
+        }),
+
+        valueContainer: (base) => ({
+            ...base,
+            padding: "0 12px",
+        }),
+
+        singleValue: (base) => ({
+            ...base,
+            color: "#2a2a31",
+            fontWeight: 600,
+            fontSize: 14,
+        }),
+
+        placeholder: (base) => ({
+            ...base,
+            color: "rgba(42,42,49,0.6)",
+        }),
+
+        indicatorSeparator: () => ({
+            display: "none",
+        }),
+
+        dropdownIndicator: (base) => ({
+            ...base,
+            color: "rgba(42,42,49,0.6)",
+            ":hover": { color: "#2a2a31" },
+        }),
+
+        menu: (base) => ({
+            ...base,
+            marginTop: 8,
+            borderRadius: 14,
+            backgroundColor: "rgba(255,255,255,0.9)",
+            backdropFilter: "blur(8px)",
+            boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
+            overflow: "hidden",
+        }),
+
+        option: (base, state) => ({
+            ...base,
+            backgroundColor: state.isSelected
+                ? "rgba(0,0,0,0.06)"
+                : state.isFocused
+                    ? "rgba(0,0,0,0.04)"
+                    : "transparent",
+            color: "#2a2a31",
+            fontSize: 14,
+            cursor: "pointer",
+        }),
+    };
+
+
+
     return (
         <section className="w-full">
             <div className="mt-16 flex flex-col justify-start items-center w-full pl-10 md:pl-16">
@@ -178,46 +259,59 @@ export default function GithubContributionUI() {
             </div>
 
             <div className="mx-auto container p-10 pt-2">
-                <motion.div className="rounded-2xl border border-[#2a2a31] bg-[#fdfcfb] shadow-sm">
-                    <div className="p-6 md:p-7">
+                <motion.div
+                    className="relative rounded-2xl bg-white/[0.015] backdrop-blur-sm border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.06)]"
+                >
+                    {/* glass highlight / sheen */}
+                    <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/20" />
+
+                    <div className="relative p-6 md:p-7">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <p className="mt-2 text-sm text-[#2a2a31}">
+                                <p className="mt-2 text-sm text-[#2a2a31]">
                                     {selectedYear === "default"
                                         ? "Aktivitas kontribusi 12 bulan terakhir."
                                         : `Aktivitas kontribusi selama ${selectedYear}.`}
                                 </p>
+
                                 {loading ? (
-                                    <div className="mt-1 h-7 w-28 rounded-lg bg-gray-100 animate-pulse" />
+                                    <div className="mt-1 h-7 w-28 rounded-lg bg-white/20 animate-pulse" />
                                 ) : (
-                                    <p className="text-2xl font-semibold text-[#2a2a31]">{total.toLocaleString()}</p>
+                                    <p className="text-2xl font-semibold text-[#2a2a31]">
+                                        {total.toLocaleString()}
+                                    </p>
                                 )}
+
                                 {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
-                                {/* {!error && !loading && username ? (
-                                    <p className="mt-1 text-xs text-[#2a2a31]">@{username}</p>
-                                ) : null} */}
                             </div>
 
-                            {/* ✅ Dropdown: default + tahun */}
-                            <select
-                                value={selectedYear}
-                                onChange={(e) => {
-                                    const v = e.target.value;
-                                    setSelectedYear(v === "default" ? "default" : Number(v));
+                            {/* Dropdown glass (lebih transparan) */}
+                            <Select
+                                options={selectOptions}
+                                value={selectOptions.find((o) => o.value === selectedYear) || selectOptions[0]}
+                                onChange={(option) => {
+                                    if (!option) return;
+                                    setSelectedYear(option.value === "default" ? "default" : Number(option.value));
                                 }}
-                                className="h-10 rounded-xl border border-[#2a2a31] bg-[#fdfcfb] px-4 text-sm font-semibold text-[#2a2a31] shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
-                            >
-                                <option value="default">Last 12 months</option>
-                                {yearOptions.map((y) => (
-                                    <option key={y} value={y}>
-                                        {y}
-                                    </option>
-                                ))}
-                            </select>
+                                styles={glassSelectStyles}
+                                isSearchable={false}
+                                className="w-[180px]"
+                                isDisabled={isFetching}
+                                isLoading={isFetching}
+                            />
                         </div>
 
                         {/* heatmap */}
                         <div className="mt-6 overflow-x-auto overflow-y-visible pt-2">
+                            {isFetching && (
+                                <div className="absolute inset-0 z-10 rounded-xl bg-white/30 backdrop-blur-[2px] flex items-center justify-center">
+                                    <div className="flex items-center gap-3 rounded-full border border-black/10 bg-white/50 px-4 py-2 shadow-sm">
+                                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/40 border-t-transparent" />
+                                        <span className="text-sm font-semibold text-[#2a2a31]">Loading…</span>
+                                    </div>
+                                </div>
+                            )}
+
                             <div className="w-full">
                                 {/* Month labels row */}
                                 <div className="flex items-end gap-3">
@@ -272,7 +366,11 @@ export default function GithubContributionUI() {
                                                             height: cellSize,
                                                             backgroundColor: c.color,
                                                         }}
-                                                        className="relative rounded-[3px] border border-gray-300/40 transition-transform hover:scale-110"
+                                                        className="
+                        relative rounded-[3px]
+                        border border-white/20
+                        transition-transform hover:scale-110
+                      "
                                                         onMouseEnter={(e) => {
                                                             if (!c.date) return;
                                                             const rect = e.currentTarget.getBoundingClientRect();
@@ -302,7 +400,7 @@ export default function GithubContributionUI() {
 
                                 {/* Tooltip */}
                                 <TooltipPortal open={tip.open} x={tip.x} y={tip.y}>
-                                    <div className="rounded-md bg-[#2a2a31] px-2 py-2 text-[11px] leading-none text-[#fdfcfb] shadow-lg whitespace-nowrap">
+                                    <div className="rounded-md bg-[#2a2a31] px-2 py-2 text-[11px] leading-none text-white shadow-lg whitespace-nowrap">
                                         {tip.text}
                                     </div>
                                 </TooltipPortal>
@@ -314,12 +412,11 @@ export default function GithubContributionUI() {
                             </div>
                         </div>
 
-
                         {/* Legend */}
                         <div className="mt-5 flex items-center justify-end gap-2 text-xs text-[#2a2a31]">
                             <span>Less</span>
                             <div className="flex items-center gap-1">
-                                <span className="h-3 w-3 rounded bg-[#ebedf0] border border-gray-300/40" />
+                                <span className="h-3 w-3 rounded bg-[#ebedf0] border border-white/20" />
                                 <span className="h-3 w-3 rounded bg-[#9be9a8]" />
                                 <span className="h-3 w-3 rounded bg-[#40c463]" />
                                 <span className="h-3 w-3 rounded bg-[#30a14e]" />
@@ -330,6 +427,8 @@ export default function GithubContributionUI() {
                     </div>
                 </motion.div>
             </div>
+
+
         </section>
     );
 }

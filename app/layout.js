@@ -21,6 +21,11 @@ export const metadata = {
     "rian",
     "Rian Rahman Al -Aziz",
   ],
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
   openGraph: {
     type: "website",
     url: "https://rianrahmanalaziz.vercel.app/",
