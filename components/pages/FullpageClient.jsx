@@ -13,7 +13,7 @@ export default function FullpageClient({ data }) {
         scrollingSpeed: 1000,
         menu: "#sidebar",
         lockAnchors: false,
-
+        licenseKey: "gplv3-license",
     };
     return (
         <>

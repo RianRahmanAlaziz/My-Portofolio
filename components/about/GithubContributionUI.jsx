@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Hr from "@/components/ui/Hr";
 import { createPortal } from "react-dom";
 import Select from "react-select";
@@ -253,14 +253,41 @@ export default function GithubContributionUI() {
             <div className="mt-16 flex flex-col justify-start items-center w-full pl-10 md:pl-16">
                 <div className="flex justify-center items-center flex-col my-5 self-start">
                     <Hr variant="long" />
-                    <motion.h1 className="text-3xl text-[#2a2a31] font-bold mt-3">GitHub Contribution</motion.h1>
+                    <motion.h1
+                        initial={{
+                            opacity: 0,
+                            x: -200,
+                        }}
+                        whileInView={{
+                            opacity: 1,
+                            x: 0,
+                        }}
+                        transition={{
+                            delay: 0.7,
+                            type: "spring",
+                        }}
+                        className="text-3xl text-[#2a2a31] font-bold mt-3">
+                        GitHub Contribution
+                    </motion.h1>
 
                 </div>
             </div>
 
-            <div className="mx-auto container p-10 pt-2">
+            <div className="mx-auto container px-4 sm:px-6 lg:px-10 pt-2 pb-10">
                 <motion.div
-                    className="relative rounded-2xl bg-white/[0.015] backdrop-blur-sm border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.06)]"
+                    initial={{
+                        opacity: 0,
+                        x: -200,
+                    }}
+                    whileInView={{
+                        opacity: 1,
+                        x: 0,
+                    }}
+                    transition={{
+                        delay: 0.9,
+                        type: "spring",
+                    }}
+                    className="mx-auto w-full max-w-6xl relative rounded-2xl bg-white/1.5 backdrop-blur-sm border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.06)]"
                 >
                     {/* glass highlight / sheen */}
                     <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/20" />
@@ -286,129 +313,139 @@ export default function GithubContributionUI() {
                             </div>
 
                             {/* Dropdown glass (lebih transparan) */}
-                            <Select
-                                options={selectOptions}
-                                value={selectOptions.find((o) => o.value === selectedYear) || selectOptions[0]}
-                                onChange={(option) => {
-                                    if (!option) return;
-                                    setSelectedYear(option.value === "default" ? "default" : Number(option.value));
-                                }}
-                                styles={glassSelectStyles}
-                                isSearchable={false}
-                                className="w-[180px]"
-                                isDisabled={isFetching}
-                                isLoading={isFetching}
-                            />
+                            <div className="w-full sm:w-[180px]">
+                                <Select
+                                    options={selectOptions}
+                                    value={selectOptions.find((o) => o.value === selectedYear) || selectOptions[0]}
+                                    onChange={(option) => {
+                                        if (!option) return;
+                                        setSelectedYear(option.value === "default" ? "default" : Number(option.value));
+                                    }}
+                                    styles={glassSelectStyles}
+                                    isSearchable={false}
+                                    isDisabled={isFetching}
+                                    isLoading={isFetching}
+                                    className="w-full"
+                                />
+                            </div>
                         </div>
 
                         {/* heatmap */}
-                        <div className="mt-6 overflow-x-auto overflow-y-visible pt-2">
-                            {isFetching && (
-                                <div className="absolute inset-0 z-10 rounded-xl bg-white/30 backdrop-blur-[2px] flex items-center justify-center">
-                                    <div className="flex items-center gap-3 rounded-full border border-black/10 bg-white/50 px-4 py-2 shadow-sm">
-                                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/40 border-t-transparent" />
-                                        <span className="text-sm font-semibold text-[#2a2a31]">Loading…</span>
+                        <div className="relative mt-5 sm:mt-6 overflow-x-auto sm:overflow-x-visible overflow-y-visible pt-2">
+                            <AnimatePresence>
+                                {isFetching && (
+                                    <div className="absolute inset-0 z-10 rounded-xl bg-white/30 backdrop-blur-[2px] flex items-center justify-center">
+                                        <div className="flex items-center gap-3 rounded-full border border-black/10 bg-white/50 px-4 py-2 shadow-sm">
+                                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/40 border-t-transparent" />
+                                            <span className="text-sm font-semibold text-[#2a2a31]">Loading…</span>
+                                        </div>
                                     </div>
-                                </div>
-                            )}
+                                )}
+                            </AnimatePresence>
 
-                            <div className="w-full">
-                                {/* Month labels row */}
-                                <div className="flex items-end gap-3">
-                                    <div className="w-10" />
+                            <div className="min-w-max sm:min-w-0">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={String(selectedYear)}
+                                        initial={{ opacity: 0, y: 6 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -6 }}
+                                        transition={{ duration: 0.25, ease: "easeOut" }}
+                                        className="w-full">
+                                        {/* Month labels row */}
+                                        <div className="flex items-end gap-3">
+                                            <div className="w-10" />
 
-                                    <div
-                                        className="grid w-full"
-                                        style={{
-                                            gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
-                                            columnGap: `${gap}px`,
-                                            alignItems: "end",
-                                        }}
-                                    >
-                                        {Array.from({ length: columns.length }).map((_, weekIdx) => (
-                                            <div key={weekIdx} className="flex justify-center items-end h-6">
-                                                {monthLabels.get(weekIdx) ? (
-                                                    <span className="text-xs text-[#2a2a31] whitespace-nowrap">
-                                                        {monthLabels.get(weekIdx)}
-                                                    </span>
-                                                ) : null}
+                                            <div
+                                                className="grid w-full"
+                                                style={{
+                                                    gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
+                                                    columnGap: `${gap}px`,
+                                                    alignItems: "end",
+                                                }}
+                                            >
+                                                {Array.from({ length: columns.length }).map((_, weekIdx) => (
+                                                    <div key={weekIdx} className="flex justify-center items-end h-6">
+                                                        {monthLabels.get(weekIdx) ? (
+                                                            <span className="text-xs text-[#2a2a31] whitespace-nowrap">
+                                                                {monthLabels.get(weekIdx)}
+                                                            </span>
+                                                        ) : null}
+                                                    </div>
+                                                ))}
                                             </div>
-                                        ))}
-                                    </div>
-                                </div>
+                                        </div>
 
-                                <div className="mt-2 flex gap-3">
-                                    {/* Day labels */}
-                                    <div className="grid grid-rows-7 py-1 text-xs text-[#2a2a31] pr-2 w-10">
-                                        <span className="opacity-0">Sun</span>
-                                        <span>Mon</span>
-                                        <span className="opacity-0">Tue</span>
-                                        <span>Wed</span>
-                                        <span className="opacity-0">Thu</span>
-                                        <span>Fri</span>
-                                        <span className="opacity-0">Sat</span>
-                                    </div>
+                                        <div className="mt-2 flex gap-3">
+                                            {/* Day labels */}
+                                            <div className="grid grid-rows-7 py-1 text-xs text-[#2a2a31] pr-2 w-10">
+                                                <span className="opacity-0">Sun</span>
+                                                <span>Mon</span>
+                                                <span className="opacity-0">Tue</span>
+                                                <span>Wed</span>
+                                                <span className="opacity-0">Thu</span>
+                                                <span>Fri</span>
+                                                <span className="opacity-0">Sat</span>
+                                            </div>
 
-                                    {/* Cells */}
-                                    <div
-                                        className="grid grid-rows-7 grid-flow-col w-full"
-                                        style={{
-                                            gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
-                                            gap: `${gap}px`,
-                                        }}
-                                    >
-                                        {columns.map((col, weekIdx) =>
-                                            col.map((c, dayIdx) => (
-                                                <div key={`${weekIdx}-${dayIdx}`} className="flex justify-center">
-                                                    <div
-                                                        style={{
-                                                            width: cellSize,
-                                                            height: cellSize,
-                                                            backgroundColor: c.color,
-                                                        }}
-                                                        className="
-                        relative rounded-[3px]
-                        border border-white/20
-                        transition-transform hover:scale-110
-                      "
-                                                        onMouseEnter={(e) => {
-                                                            if (!c.date) return;
-                                                            const rect = e.currentTarget.getBoundingClientRect();
-                                                            setTip({
-                                                                open: true,
-                                                                x: rect.left + rect.width / 2,
-                                                                y: rect.top,
-                                                                text: formatTooltipText(c.date, c.count || 0),
-                                                            });
-                                                        }}
-                                                        onMouseMove={(e) => {
-                                                            if (!c.date) return;
-                                                            const rect = e.currentTarget.getBoundingClientRect();
-                                                            setTip((prev) => ({
-                                                                ...prev,
-                                                                x: rect.left + rect.width / 2,
-                                                                y: rect.top,
-                                                            }));
-                                                        }}
-                                                        onMouseLeave={() => setTip({ open: false, x: 0, y: 0, text: "" })}
-                                                    />
-                                                </div>
-                                            ))
-                                        )}
-                                    </div>
-                                </div>
+                                            {/* Cells */}
+                                            <div
+                                                className="grid grid-rows-7 grid-flow-col w-full"
+                                                style={{
+                                                    gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
+                                                    gap: `${gap}px`,
+                                                }}
+                                            >
+                                                {columns.map((col, weekIdx) =>
+                                                    col.map((c, dayIdx) => (
+                                                        <div key={`${weekIdx}-${dayIdx}`} className="flex justify-center">
+                                                            <div
+                                                                style={{
+                                                                    width: cellSize,
+                                                                    height: cellSize,
+                                                                    backgroundColor: c.color,
+                                                                }}
+                                                                className=" relative rounded-[3px] border border-white/20 transition-transform hover:scale-110"
+                                                                onMouseEnter={(e) => {
+                                                                    if (!c.date) return;
+                                                                    const rect = e.currentTarget.getBoundingClientRect();
+                                                                    setTip({
+                                                                        open: true,
+                                                                        x: rect.left + rect.width / 2,
+                                                                        y: rect.top,
+                                                                        text: formatTooltipText(c.date, c.count || 0),
+                                                                    });
+                                                                }}
+                                                                onMouseMove={(e) => {
+                                                                    if (!c.date) return;
+                                                                    const rect = e.currentTarget.getBoundingClientRect();
+                                                                    setTip((prev) => ({
+                                                                        ...prev,
+                                                                        x: rect.left + rect.width / 2,
+                                                                        y: rect.top,
+                                                                    }));
+                                                                }}
+                                                                onMouseLeave={() => setTip({ open: false, x: 0, y: 0, text: "" })}
+                                                            />
+                                                        </div>
+                                                    ))
+                                                )}
+                                            </div>
+                                        </div>
 
-                                {/* Tooltip */}
-                                <TooltipPortal open={tip.open} x={tip.x} y={tip.y}>
-                                    <div className="rounded-md bg-[#2a2a31] px-2 py-2 text-[11px] leading-none text-white shadow-lg whitespace-nowrap">
-                                        {tip.text}
-                                    </div>
-                                </TooltipPortal>
+                                        {/* Tooltip */}
+                                        <TooltipPortal open={tip.open} x={tip.x} y={tip.y}>
+                                            <div className="rounded-md bg-[#2a2a31] px-2 py-2 text-[11px] leading-none text-white shadow-lg whitespace-nowrap">
+                                                {tip.text}
+                                            </div>
+                                        </TooltipPortal>
 
-                                <div className="mt-4 text-sm text-[#2a2a31]">
-                                    <span className="font-semibold text-green-600">Tip:</span>{" "}
-                                    hover kotak untuk lihat tanggal & jumlah kontribusi.
-                                </div>
+                                        <div className="mt-4 text-sm text-[#2a2a31]">
+                                            <span className="font-semibold text-green-600">Tip:</span>{" "}
+                                            hover kotak untuk lihat tanggal & jumlah kontribusi.
+                                        </div>
+                                    </motion.div>
+                                </AnimatePresence>
                             </div>
                         </div>
 
@@ -429,6 +466,6 @@ export default function GithubContributionUI() {
             </div>
 
 
-        </section>
+        </section >
     );
 }

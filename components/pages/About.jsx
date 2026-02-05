@@ -79,19 +79,10 @@ export default function AboutPage({ aboutme }) {
                         }}>
                         <Link href="/about">
                             <button
-                                className="title mr-3 rounded-2xl px-8 py-2 
-                            bg-[#2a2a31] text-[#fcfdfe] 
-                            hover:bg-transparent hover:text-[#2a2a31] 
-                            border-2 border-transparent hover:border-[#2a2a31] 
-                            shadow-[0_10px_30px_rgba(0,0,0,0.3)] 
-                            hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] 
-                            transition-all duration-300 ease-in-out 
-                            text-base sm:text-lg md:text-base cursor-pointer"
-                            >
+                                className="title mr-3 rounded-2xl px-8 py-2 bg-[#2a2a31] text-[#fcfdfe] hover:bg-transparent hover:text-[#2a2a31] border-2 border-transparent hover:border-[#2a2a31] shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-all duration-300 ease-in-out text-base sm:text-lg md:text-base cursor-pointer">
                                 Learn More
                             </button>
                         </Link>
-
                     </motion.div>
                 </div>
             </div>

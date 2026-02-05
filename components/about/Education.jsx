@@ -1,7 +1,6 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMedal } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
 
+import { motion } from "framer-motion";
+import Image from "next/image";
 
 function Wrapper({ children }) {
     return (
@@ -28,7 +27,7 @@ function Wrapper({ children }) {
 }
 
 
-export default function Education() {
+export default function Education({ education }) {
     return (
         <Wrapper>
             <section className="grid gap-8 md:gap-12">
@@ -68,8 +67,8 @@ export default function Education() {
                     </motion.p>
                 </div>
                 <div className="grid gap-8 md:gap-12">
-                    {Education.map((edu, index) => {
-                        const gambarArray = JSON.parse(edu.gambar); // karena ini string JSON
+                    {education.map((edu, index) => {
+                        const gambarArray = Array.isArray(edu.gambar_url) ? edu.gambar_url : [];
                         return (
                             <div
                                 key={index}
@@ -83,17 +82,17 @@ export default function Education() {
                                         <h2 className="font-semibold text-xl">{edu.univ}</h2>
                                         <h3 className="text-md font-normal mb-3">{edu.jurusan}</h3>
                                         <div className="gap-4 mb-4 flex items-stretch md:h-[300px] xl:h-[400px]">
-                                            {gambarArray.map((img, i) => (
+                                            {gambarArray.map((url, i) => (
                                                 <div
                                                     key={i}
                                                     className="flex-[1] transition-all duration-300 ease-in-out hover:flex-[3] group"
                                                 >
-                                                    <img
-                                                        loading="lazy"
-                                                        src={`${baseUrl}/assets/images/education/${img}`}
+                                                    <Image
+                                                        src={url}
                                                         alt="University"
                                                         width={400}
                                                         height={225}
+                                                        loading="lazy"
                                                         className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
                                                     />
                                                 </div>

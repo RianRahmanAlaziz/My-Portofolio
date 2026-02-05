@@ -69,7 +69,7 @@ export default function Skills({ about }) {
 
                 </section>
             </Wrapper>
-            <div className=" mx-auto container gap-4 p-10 grid grid-cols-1 md:grid-cols-2 mt-10 mb-24">
+            <div className=" mx-auto container gap-4 p-10 grid grid-cols-1 md:grid-cols-2 mt-0 md:mt-10 mb-24">
                 <Stack about={about} />
                 <Tools about={about} />
             </div>

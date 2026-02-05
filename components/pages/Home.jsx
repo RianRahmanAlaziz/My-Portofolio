@@ -11,6 +11,9 @@ export default function HomePage({ home }) {
     const gambarUrl = home?.gambar_url || "/images/me.png";
     const cvUrl = home?.cv_url || "";
 
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+
     const [isHomeActive, setIsHomeActive] = useState(false);
     const [lanyardKey, setLanyardKey] = useState(0);
 
@@ -87,12 +90,13 @@ export default function HomePage({ home }) {
                             type: "spring",
                         }}
                         className="capitalize title text-md  2xl:text-xl mt-4 tracking-wider text-gray-500 leading-[1.7rem]"
-                        dangerouslySetInnerHTML={{ __html: description }}
+                        dangerouslySetInnerHTML={{ __html: mounted ? description : "" }}
+                        suppressHydrationWarning
                     >
                     </motion.p>
 
                     {/* Buttons */}
-                    <motion.div
+                    <div
                         className="buttons flex flex-row justify-center items-center space-x-4 mt-10" >
                         <motion.button
                             initial={{ y: 40, opacity: 0 }}
@@ -102,7 +106,7 @@ export default function HomePage({ home }) {
                                 opacity: { delay: 0.6 },
                                 type: "spring",
                             }}
-                            className="title mr-3 rounded-2xl px-8 py-2  shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)]  ease-in-out bg-[#2a2a31]  hover:bg-transparent border-transparent hover:border-[#2a2a31]  border-2 text-[#fcfdfe] hover:text-[#2a2a31]  box-border transition-all duration-300 text-base  sm:text-lg md:text-base cursor-pointer"
+                            className="title mr-3 rounded-2xl px-8 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] ease-in-out bg-[#2a2a31]  hover:bg-transparent border-transparent hover:border-[#2a2a31] border-2 text-[#fcfdfe] hover:text-[#2a2a31]  box-border transition-all duration-300 text-base sm:text-lg md:text-base cursor-pointer"
                             disabled={!cvUrl}
                         >
                             <a target="_blank" rel="noopener noreferrer" download href={cvUrl || "#"} >
@@ -117,13 +121,12 @@ export default function HomePage({ home }) {
                                 opacity: { delay: 0.7 },
                                 type: "spring",
                             }}
-                            className="title mr-3 rounded-2xl px-8 py-2   shadow-[0_10px_30px_rgba(0,0,0,0.3)] 
-                            hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)]   ease-in-out transparent border-2 border-[#2a2a31]  text-[#2a2a31]  hover:bg-[#2a2a31] hover:text-[#fcfdfe] box-border transition-all duration-300 text-base sm:text-lg md:text-base cursor-pointer"
+                            className="title mr-3 rounded-2xl px-8 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] ease-in-out transparent border-2 border-[#2a2a31] text-[#2a2a31] hover:bg-[#2a2a31] hover:text-[#fcfdfe] box-border transition-all duration-300 text-base sm:text-lg md:text-base cursor-pointer"
                         >
                             <a href="#contact">Contact Me</a>
                         </motion.button>
 
-                    </motion.div>
+                    </div>
                 </motion.div>
 
                 {/* Right Column Image */}
