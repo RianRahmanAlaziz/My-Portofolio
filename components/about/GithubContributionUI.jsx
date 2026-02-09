@@ -277,17 +277,21 @@ export default function GithubContributionUI() {
                 <motion.div
                     initial={{
                         opacity: 0,
-                        x: -200,
+                        y: 40,
+                        scale: 0.9,
                     }}
                     whileInView={{
                         opacity: 1,
-                        x: 0,
+                        y: 0,
+                        scale: 1,
                     }}
                     transition={{
-                        delay: 0.9,
                         type: "spring",
+                        stiffness: 120,
+                        damping: 18,
                     }}
-                    className="mx-auto w-full max-w-6xl relative rounded-2xl bg-white/1.5 backdrop-blur-sm border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.06)]"
+                    viewport={{ once: false, amount: 0.2 }}
+                    className="relative rounded-2xl bg-white/1.5 backdrop-blur-sm border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.06)]"
                 >
                     {/* glass highlight / sheen */}
                     <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/20" />
@@ -466,6 +470,6 @@ export default function GithubContributionUI() {
             </div>
 
 
-        </section >
+        </section>
     );
 }
